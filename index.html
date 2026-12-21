@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divinitee | Packing List Generator</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header><div class="brand">DG <span>PACKING LIST</span></div><div class="tag">AUTO CALCULATION • EXCEL EXPORT</div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">DIVINITEe GENESIS APPAREL PRIVATE LIMITED</p><h1>Packing List Generator</h1><p>Enter order details and packed quantities. Cartons, totals, balance and packed percentage are calculated automatically.</p></div><button class="primary" id="exportBtn">↓ Export Excel</button></section>
+<section class="panel"><h2>01 · Order details</h2><div class="fields">
+<label>Buyer style<input id="style" placeholder="e.g. ALDNTR10001207"></label>
+<label>PO number<input id="po" placeholder="PO number"></label>
+<label>Date<input id="date" type="date"></label>
+<label>Fit<input id="fit" placeholder="e.g. SLIM TAPERED"></label>
+<label>Style description<input id="description" placeholder="e.g. DENIM PANTS"></label>
+<label>Carton dimensions<input id="dimension" placeholder="600X400X430 MM"></label>
+<label>Colour<input id="colour" placeholder="Colour"></label>
+<label>Location / DA No.<input id="da" placeholder="DA number (optional)"></label>
+<label>Category<input id="category" placeholder="e.g. MENS"></label>
+<label>Pieces per carton<input id="capacity" type="number" min="1" value="25"></label>
+</div></section>
+<section class="panel"><div class="section-head"><div><h2>02 · Size-wise quantities</h2><p class="muted">Enter order, PO and cut quantities for each size.</p></div><button class="secondary" id="addSize">+ Add size</button></div>
+<div class="table-wrap"><table id="sizeTable"><thead><tr><th>Size</th><th>Order qty</th><th>PO qty</th><th>Cut qty</th><th>Remove</th></tr></thead><tbody></tbody><tfoot><tr><th>TOTAL</th><th id="orderTotal">0</th><th id="poTotal">0</th><th id="cutTotal">0</th><th></th></tr></tfoot></table></div></section>
+<section class="panel"><div class="section-head"><div><h2>03 · Packing by location</h2><p class="muted">Enter packed pieces for each size at each location. The app fills cartons up to the pieces-per-carton limit.</p></div><button class="secondary" id="addLocation">+ Add location</button></div><div id="locations"></div></section>
+<section class="panel"><h2>04 · Packing summary</h2><div class="stats"><div><span>PACKED QTY</span><strong id="packedTotal">0</strong></div><div><span>TOTAL CARTONS</span><strong id="cartonTotal">0</strong></div><div><span>BALANCE QTY</span><strong id="balanceTotal">0</strong></div><div><span>PACKED %</span><strong id="packedPercent">0%</strong></div></div><div class="table-wrap"><table id="summaryTable"><thead><tr><th>Size</th><th>Order qty</th><th>PO qty</th><th>Cut qty</th><th>Packed qty</th><th>Balance</th><th>Packed %</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel"><div class="section-head"><div><h2>05 · Carton breakdown</h2><p class="muted">Auto-generated carton-wise size distribution.</p></div><button class="secondary" id="printBtn">Print</button></div><div class="table-wrap"><table id="cartonTable"><thead></thead><tbody></tbody></table></div></section>
+<footer>Divinitee Genesis Apparel Private Limited · Packing List Generator</footer>
+</main><div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
